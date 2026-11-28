@@ -1,11 +1,5 @@
 # Kim AI (`kim.cc`) — Home Page Redesign
 
-Redesigned, interactive build of the `kim.cc` homepage, published on GitHub Pages and exported to Figma.
-
-- **Live Preview:** https://pritamxdesign.github.io/KimAI/
-- **Figma Design File (Editable Layers + Motion):** https://www.figma.com/design/dwlqlfI8RVJm4q86K8rlZO?node-id=25-2
-- **Figma Make File (Interactive Code):** https://www.figma.com/make/Cm9KLNXGLBDOTPNVxzY3CV
-
 ## Run Locally
 
 ```bash
