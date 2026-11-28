@@ -1,3 +1,4 @@
 .DS_Store
 __pycache__/
 headers.txt
+/.figma/entity_refs.json

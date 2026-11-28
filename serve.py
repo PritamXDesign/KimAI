@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Local multi-threaded static server for the pulled kim.cc homepage."""
 import http.server
-import json
 import os
 import urllib.parse
 
@@ -17,12 +16,21 @@ class KimHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path in ("/_next/image", "/_next/image/"):
+        path = parsed.path
+        if path.startswith("/KimAI/"):
+            path = path[len("/KimAI"):]
+        elif path == "/KimAI":
+            path = "/"
+
+        if path in ("/_next/image", "/_next/image/"):
             qs = urllib.parse.parse_qs(parsed.query)
             target = qs.get("url", [None])[0]
             if target:
-                self.path = urllib.parse.unquote(target)
-        elif parsed.path in ("/api/status", "/api/status/"):
+                target = urllib.parse.unquote(target)
+                if target.startswith("/KimAI/"):
+                    target = target[len("/KimAI"):]
+                path = target
+        elif path in ("/api/status", "/api/status/"):
             status_file = os.path.join(ROOT, "api", "status", "index.json")
             if os.path.exists(status_file):
                 with open(status_file, "rb") as f:
@@ -33,6 +41,8 @@ class KimHandler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(data)
                 return
+
+        self.path = path + (f"?{parsed.query}" if parsed.query else "")
         return super().do_GET()
 
     def log_message(self, format, *args):
